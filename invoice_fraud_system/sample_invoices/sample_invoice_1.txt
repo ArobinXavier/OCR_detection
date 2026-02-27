@@ -1,0 +1,8 @@
+Alpha Industrial Supplies
+Invoice No: ALP-2024-0012
+Invoice Date: 12/02/2024
+GSTIN: 27ABCDE1234F1Z5
+Subtotal: INR 14,000.00
+CGST: INR 1,260.00
+SGST: INR 1,260.00
+Grand Total: INR 16,520.00

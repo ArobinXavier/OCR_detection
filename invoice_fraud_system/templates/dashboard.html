@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Invoice Risk Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
+    th, td { border: 1px solid #ddd; padding: 8px; }
+    th { background: #f0f0f0; }
+    .risk { color: #a10000; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Dashboard</h1>
+  <p>Total invoices processed: {{ data.invoice_count }}</p>
+
+  <h2>Vendor Analytics</h2>
+  <table>
+    <tr><th>Vendor</th><th>Total Amount</th></tr>
+    {% for vendor, total in data.vendor_totals.items() %}
+      <tr><td>{{ vendor }}</td><td>{{ '%.2f'|format(total) }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>Monthly Totals</h2>
+  <table>
+    <tr><th>Month</th><th>Total</th></tr>
+    {% for month, total in data.monthly_totals.items() %}
+      <tr><td>{{ month }}</td><td>{{ '%.2f'|format(total) }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>Confidence Heatmap (Avg)</h2>
+  <table>
+    <tr><th>Field</th><th>Avg Confidence</th></tr>
+    {% for key, avg in data.confidence_heatmap.items() %}
+      <tr><td>{{ key }}</td><td>{{ avg }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>High Risk Invoices</h2>
+  <table>
+    <tr><th>ID</th><th>File</th><th>Risk</th><th>Dynamic Data</th></tr>
+    {% for inv in data.high_risk %}
+      <tr>
+        <td>{{ inv.id }}</td>
+        <td>{{ inv.file_name }}</td>
+        <td class="risk">{{ inv.risk_score }}</td>
+        <td>{{ inv.extracted_data }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+
+  <h2>All Invoices (Dynamic fields)</h2>
+  <table>
+    <tr>
+      <th>ID</th><th>File</th>
+      {% for field in data.dynamic_keys %}<th>{{ field }}</th>{% endfor %}
+      <th>Risk</th>
+    </tr>
+    {% for inv in data.invoices %}
+      <tr>
+        <td>{{ inv.id }}</td><td>{{ inv.file_name }}</td>
+        {% for field in data.dynamic_keys %}
+          <td>{{ inv.extracted_data.get(field, '-') }}</td>
+        {% endfor %}
+        <td>{{ inv.risk_score }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
