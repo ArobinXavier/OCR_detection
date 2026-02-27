@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Universal Invoice Processing</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    .card { max-width: 700px; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; }
+    pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Universal Invoice Processing System</h1>
+  <div class="card">
+    <form id="uploadForm">
+      <input type="file" name="invoice" required />
+      <button type="submit">Process Invoice</button>
+      <a href="/dashboard">Go to Dashboard</a>
+    </form>
+    <h3>Result</h3>
+    <pre id="result">Upload an invoice to process.</pre>
+  </div>
+
+  <script>
+    const form = document.getElementById('uploadForm');
+    const result = document.getElementById('result');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const response = await fetch('/process', { method: 'POST', body: formData });
+      const data = await response.json();
+      result.textContent = JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>

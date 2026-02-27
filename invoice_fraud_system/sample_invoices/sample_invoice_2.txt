@@ -1,0 +1,7 @@
+Supplier: Nova Components Ltd
+Ref No - NC/88991
+Bill Date - 2024-03-18
+Tax ID: 29AACCN7856Q1ZM
+Amount before tax: $850.00
+Tax: $85.00
+Amount Payable: $935.00
